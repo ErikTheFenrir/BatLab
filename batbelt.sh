@@ -26,7 +26,7 @@ check_tools() {
 
     for tool in nmap curl; do
         if ! command -v "$tool" > /dev/null 2>&1; then
-            echo "[!] $tool missing. Install withd: sudo apt install $tool"
+            echo "[!] $tool missing. Install with: sudo apt install $tool"
             missing=1
         fi
     done
@@ -141,21 +141,6 @@ BatVault() {
 			echo "Sorry, you have made an invalid option. Please select one of the ones in the list."
 		esac
 	done
-}
-
-
-#This code is made by Claude
-typewriter() {
-	local text="$1"
-	local delay="${2:-0.04}" #standard speed 0,04 sec
-
-	for (( i=0; i<${#text}; i++ )); do
-		printf "%s" "${text:i:1}"
-		sleep "$delay"
-	done
-	printf "\n"
-
-
 }
 
 
