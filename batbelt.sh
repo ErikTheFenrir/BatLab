@@ -5,6 +5,32 @@
 #Viewer discretion is advised.
 
 
+case "$1" in
+    --help)
+        echo "BatBelt - Help"
+        echo "How to use: ./batbelt.sh [alternative]"
+        echo ""
+        echo "Alternative:"
+        echo "  --help       Display help options"
+        echo "  --version    Display version"
+        exit 0
+        ;;
+
+    --version)
+        echo "BatBelt version 1.0"
+        exit 0
+        ;;
+
+    "")
+        # No argument, then continue
+        ;;
+
+    *)
+        echo "[!] Unknown argument: $1"
+        echo "Use --help to display available options."
+        exit 1
+        ;;
+esac
 
 #This code is made by Claude
  typewriter() {
@@ -18,6 +44,39 @@
          printf "\n"
 
  }
+
+
+#This checks if the program is running on Linux, if it is not, it will tell you that it will only work on Linux.
+
+check_environment() {
+    OS=$(uname -s)
+
+    if [[ "$OS" != "Linux" ]]; then
+        echo "[!] This script only work on Linux."
+        echo "[INFO] Your OS is: $OS"
+        exit 2
+    fi
+
+    echo "[OK] Operating system is Linux."
+
+	 # Root-kontroll
+    if [[ "$EUID" -eq 0 ]]; then
+        echo "[!] Warning: The script is run as root."
+        echo "[!] We recommend that BatBelt is run as default user."
+    else
+        echo "[OK] The script is run as default user."
+    fi
+
+    # Skrivbehörighetskontroll
+    if [[ ! -w . ]]; then
+        echo "[!] Fel: The current directory lacks write permissions."
+        exit 3
+    fi
+
+    echo "[OK] The current directory is writeable."
+
+
+}
 
 
 #This checks if the program nmap and curl is installed, if they are not, the program can't run like it is supposed to.
@@ -39,7 +98,9 @@ check_tools() {
     echo "[+] All tools are available. BatBelt redy."
 }
 
+#This is calling for the functions above.
 check_tools
+check_environment
 
 echo ""
 typewriter "Welcome to BatBelt. This is a Bash Pentesting Toolkit."
