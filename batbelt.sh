@@ -1,5 +1,6 @@
 #!/bin/bash
 
+
 #This script is a school project and it's purpose is to show how you can program
 #a pentesting tool with muliple variables and take in commands and process it to get output data.
 #Viewer discretion is advised.
@@ -69,7 +70,7 @@ check_environment() {
 
     # Skrivbehörighetskontroll
     if [[ ! -w . ]]; then
-        echo "[!] Fel: The current directory lacks write permissions."
+        echo "[!] Error: The current directory lacks write permissions."
         exit 3
     fi
 
@@ -102,6 +103,9 @@ check_tools() {
 check_tools
 check_environment
 
+
+
+#This will be the start display
 echo ""
 typewriter "Welcome to BatBelt. This is a Bash Pentesting Toolkit."
 echo ""
@@ -185,7 +189,9 @@ BatFang() {
 BatVault() {
 	echo "Welcome to the BatVault. Here you will find your previous searches and saved files."
 	echo "Please select what files you wish to open: "
-	clear
+		clear
+	echo "BatVault - Please select an option:"
+	local PS3="Please select an option: "
 	select program in EchoLocation NightVision BatFang Return
 	do
 		case $program in
