@@ -153,7 +153,7 @@ NightVision() {
 	read IP_Address
 
 	echo "Start Scanning network..."
-	nmap -sT -sV ${IP_Address} | grep "open" | tee -a testfil_nmap.txt
+	nmap -sT -sV "${IP_Address}" | grep "open" | tee -a testfil_nmap.txt
 
 
 
@@ -173,7 +173,7 @@ BatFang() {
 	read URL_Address
 
 	echo "Starting up the BatFang.."
-	curl -I ${URL_Address} | grep "Server" | tee -a testfil_curl.txt
+	curl -I "${URL_Address}" | grep "Server" | tee -a testfil_curl.txt
 
 
 
