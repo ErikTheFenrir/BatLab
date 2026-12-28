@@ -11,5 +11,5 @@ BatLab – BatBelt, ett Bash-baserat pentest-verktyg.
 - Kör `shellcheck batbelt.sh` innan förslag på fixar lämnas.
 
 ## Kända Issues
-- `BatVault`-funktioner för att spara filer saknas delvis, filer läggs bara i mappen men måste samlas.
 - Inmatning i vissa fält valideras inte (se issue #1)
+- `BatVault`-funktioner för att spara/lista filer saknas delvis (se issue #3)
