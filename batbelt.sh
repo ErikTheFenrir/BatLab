@@ -138,6 +138,17 @@ EchoLocation() {
 
 }
 
+#This function make sure that EchoLocation get a file who we can store in BatVault.
+EchoLocation_files() {
+    if [[ -f testfil.txt ]]; then
+        echo "=== EchoLocation - Result ==="
+        cat testfil.txt
+    else
+        echo "No EchoLocation-data was found. Run EchoLocation first!"
+    fi
+}
+
+
 #NightVision is running a portscanning device called nmap who checks services and open ports by sending packets
 #who reveal information about the target.
 #Pipeline for each search:
@@ -158,6 +169,17 @@ NightVision() {
 
 
 }
+
+#This funcion make sure that NightVision get a file who we can store in BatVault.
+NightVision_files() {
+    if [[ -f testfil_nmap.txt ]]; then
+        echo "=== NightVision - Result ==="
+        cat testfil_nmap.txt
+    else
+        echo "No NightVision-data was found. Run NightVision first!"
+    fi
+}
+
 
 #BatFang is a tool used to get information about a URL address. It will fetch the URL that the user
 #types in and then it will show what the URL looks like using code.
@@ -180,6 +202,15 @@ BatFang() {
 }
 
 
+#This funcion make sure that BatFang get a file who we can store in BatVault.
+BatFang_files() {
+    if [[ -f testfil_curl.txt ]]; then
+        echo "=== BatFang - Resultat ==="
+        cat testfil_curl.txt
+    else
+        echo "No BatFang-data was found. Run BatFang first!"
+    fi
+}
 
 
 
@@ -187,29 +218,31 @@ BatFang() {
 
 
 BatVault() {
-	echo "Welcome to the BatVault. Here you will find your previous searches and saved files."
-	echo "Please select what files you wish to open: "
-		clear
-	echo "BatVault - Please select an option:"
-	local PS3="Please select an option: "
-	select program in EchoLocation NightVision BatFang Return
-	do
-		case $program in
-			"EchoLocation")
-				EchoLocation_files;;
-			"NightVision")
-				NightVision_files;;
-			"BatFang")
-				BatFang_files;;
-			"Return")
-				echo "Returning to main menu.."
-				break ;;
-			*)
-			echo "Sorry, you have made an invalid option. Please select one of the ones in the list."
-		esac
-	done
+    echo "Welcome to the BatVault. Here you will find your previous searches and saved files."
+    echo "Please select what files you wish to open: "
+    clear
+    local PS3="Välj vilken fil du vill visa: "
+    options=("EchoLocation" "NightVision" "BatFang" "Tillbaka")
+    select choice in "${options[@]}"; do
+        case $choice in
+            "EchoLocation")
+                EchoLocation_files
+                ;;
+            "NightVision")
+                NightVision_files
+                ;;
+            "BatFang")
+                BatFang_files
+                ;;
+            "Tillbaka")
+                break
+                ;;
+            *)
+                echo "Ogiltigt val, försök igen."
+                ;;
+        esac
+    done
 }
-
 
 
 
