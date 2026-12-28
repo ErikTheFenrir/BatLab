@@ -128,7 +128,7 @@ EchoLocation() {
 	read IP
 
 	echo "Starting Sweep...."
-	for i in {1..254} ;do (ping -c 1 ${IP}$i | grep "bytes from" | cut -d " " -f 4 | tr -d ":" | tee -a testfil.txt &) ;
+	for i in {1..254} ;do (ping -c 1 "${IP}$i" | grep "bytes from" | cut -d " " -f 4 | tr -d ":" | tee -a testfil.txt &) ;
 
 
 
