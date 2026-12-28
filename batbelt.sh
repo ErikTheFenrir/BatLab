@@ -96,7 +96,7 @@ check_tools() {
         exit 1
     fi
 
-    echo "[+] All tools are available. BatBelt redy."
+    echo "[+] All tools are available. BatBelt ready."
 }
 
 #This is calling for the functions above.
